@@ -1,0 +1,27 @@
+{
+  "name": "vinylvault",
+  "version": "1.0.0",
+  "description": "Vinyl record inventory service",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon --legacy-watch --watch src --ext js,json,html --exec \"node --inspect=0.0.0.0:9229\" src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "commander": "^13.1.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "file-type": "^20.5.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
