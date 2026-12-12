@@ -1,213 +1,58 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Додати платівку | VinylVault</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #f3e9d7;
-            color: #292321;
-            font-family: Georgia, serif;
-            font-size: 16px;
-        }
-
-        main {
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 30px;
-            background: #fffaf2;
-            border: 1px solid #c9b79e;
-            border-radius: 14px;
-        }
-
-        header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-bottom: 1px solid #c9b79e;
-            padding-bottom: 16px;
-        }
-
-        header h1 {
-            margin: 0;
-            color: #702d3e;
-            font-size: 32px;
-        }
-
-        .disc {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: repeating-radial-gradient(
-                circle,
-                #282323 0 3px,
-                #56504b 4px 5px
-            );
-            display: grid;
-            place-items: center;
-            flex: none;
-        }
-
-        .disc::after {
-            content: "";
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: radial-gradient(
-                circle,
-                #f3e9d7 0 3px,
-                #702d3e 4px
-            );
-        }
-
-        small {
-            color: #756657;
-        }
-
-        h2 {
-            color: #702d3e;
-        }
-
-        label {
-            display: block;
-            margin: 16px 0 6px;
-        }
-
-        input:not([type="checkbox"]),
-        textarea {
-            font: inherit;
-            width: 100%;
-            border: 1px solid #c9b79e;
-            padding: 11px;
-            border-radius: 6px;
-            background: white;
-        }
-
-        button {
-            margin-top: 18px;
-            width: 100%;
-            background: #702d3e;
-            color: white;
-            font: inherit;
-            padding: 12px;
-            border: 0;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #52212e;
-        }
-
-        nav {
-            margin-top: 20px;
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        a {
-            color: #702d3e;
-        }
-
-        @media (max-width: 640px) {
-            main {
-                margin: 12px;
-                padding: 20px;
-            }
-        }
-    </style>
+    <title>Inventory Registration</title>
 </head>
 
 <body>
 
-    <main>
+    <h2>Inventory Registration</h2>
 
-        <header>
-            <span class="disc" aria-hidden="true"></span>
+    <form action="/records"
+          method="post"
+          enctype="multipart/form-data">
 
-            <div>
-                <h1>VinylVault</h1>
-                <small>YOUR PERSONAL RECORD COLLECTION</small>
-            </div>
-        </header>
+        <label for="name">Name:</label><br>
+        <input type="text"
+               id="name"
+               name="name"
+               maxlength="255"
+               required>
 
-        <h2>Додати платівку</h2>
+        <br><br>
 
-        <p>Кожна платівка має свою історію.</p>
+        <label for="artist">Artist:</label><br>
+        <input type="text"
+               id="artist"
+               name="artist"
+               maxlength="255"
+               required>
 
-        <form
-            method="post"
-            action="/records"
-            enctype="multipart/form-data"
-        >
+        <br><br>
 
-            <label for="name">Назва альбому *</label>
+        <label for="description">Description:</label><br>
+        <textarea id="description"
+                  name="description"
+                  rows="4"
+                  cols="50"
+                  maxlength="2000"></textarea>
 
-            <input
-                type="text"
-                id="name"
-                name="name"
-                maxlength="255"
-                placeholder="Born to Die"
-                required
-            >
+        <br><br>
 
-            <label for="artist">Виконавець *</label>
+        <label for="photo">Photo:</label><br>
+        <input type="file"
+               id="photo"
+               name="photo"
+               accept="image/jpeg,image/png,image/webp">
 
-            <input
-                type="text"
-                id="artist"
-                name="artist"
-                maxlength="255"
-                placeholder="Lana Del Rey"
-                required
-            >
+        <br><br>
 
-            <label for="description">Опис</label>
+        <button type="submit">Register</button>
 
-            <textarea
-                id="description"
-                name="description"
-                maxlength="2000"
-                rows="4"
-            ></textarea>
-
-            <label for="photo">
-                Фото обкладинки (необов'язково)
-            </label>
-
-            <input
-                type="file"
-                id="photo"
-                name="photo"
-                accept="image/jpeg,image/png,image/webp"
-            >
-
-            <small>JPEG, PNG, WebP · до 5 MiB</small>
-
-            <button type="submit">
-                Додати до колекції
-            </button>
-
-        </form>
-
-        <nav>
-            <a href="/search">Знайти платівку</a>
-            <a href="/records">Уся колекція (JSON)</a>
-            <a href="/api-docs/">Swagger</a>
-        </nav>
-
-    </main>
+    </form>
 
 </body>
+
 </html>

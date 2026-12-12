@@ -1,195 +1,41 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Пошук платівки | VinylVault</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #f3e9d7;
-            color: #292321;
-            font-family: Georgia, serif;
-            font-size: 16px;
-        }
-
-        main {
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 30px;
-            background: #fffaf2;
-            border: 1px solid #c9b79e;
-            border-radius: 14px;
-        }
-
-        header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-bottom: 1px solid #c9b79e;
-            padding-bottom: 16px;
-        }
-
-        header h1 {
-            margin: 0;
-            color: #702d3e;
-            font-size: 32px;
-        }
-
-        .disc {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: repeating-radial-gradient(
-                circle,
-                #282323 0 3px,
-                #56504b 4px 5px
-            );
-            display: grid;
-            place-items: center;
-            flex: none;
-        }
-
-        .disc::after {
-            content: "";
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: radial-gradient(
-                circle,
-                #f3e9d7 0 3px,
-                #702d3e 4px
-            );
-        }
-
-        small {
-            color: #756657;
-        }
-
-        h2 {
-            color: #702d3e;
-        }
-
-        label {
-            display: block;
-            margin: 16px 0 6px;
-        }
-
-        input:not([type="checkbox"]),
-        textarea {
-            font: inherit;
-            width: 100%;
-            border: 1px solid #c9b79e;
-            padding: 11px;
-            border-radius: 6px;
-            background: white;
-        }
-
-        button {
-            margin-top: 18px;
-            width: 100%;
-            background: #702d3e;
-            color: white;
-            font: inherit;
-            padding: 12px;
-            border: 0;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #52212e;
-        }
-
-        nav {
-            margin-top: 20px;
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        a {
-            color: #702d3e;
-        }
-
-        @media (max-width: 640px) {
-            main {
-                margin: 12px;
-                padding: 20px;
-            }
-        }
-    </style>
+    <title>Inventory Search</title>
 </head>
 
 <body>
 
-    <main>
+    <h1>Inventory Search</h1>
 
-        <header>
-            <span class="disc" aria-hidden="true"></span>
+    <form action="/search/result"
+          method="post"
+          enctype="application/x-www-form-urlencoded">
 
-            <div>
-                <h1>VinylVault</h1>
-                <small>YOUR PERSONAL RECORD COLLECTION</small>
-            </div>
-        </header>
+        <label for="id">ID:</label>
 
-        <h2>Знайти платівку</h2>
+        <input type="number"
+               id="id"
+               name="id"
+               min="1"
+               max="2147483647"
+               required>
 
-        <p>Введи інвентарний номер із колекції.</p>
+        <input type="checkbox"
+               id="includePhoto"
+               name="includePhoto"
+               value="on">
 
-        <form
-            action="/search/result"
-            method="post"
-            enctype="application/x-www-form-urlencoded"
-        >
+        <label for="includePhoto">
+            Include photo in description
+        </label>
 
-            <label for="id">
-                Інвентарний номер *
-            </label>
+        <button type="submit">Search</button>
 
-            <input
-                type="number"
-                id="id"
-                name="id"
-                min="1"
-                max="2147483647"
-                required
-            >
-
-            <label>
-
-                <input
-                    type="checkbox"
-                    id="includePhoto"
-                    name="includePhoto"
-                    value="on"
-                >
-
-                Додати посилання на фото
-
-            </label>
-
-            <button type="submit">
-                Знайти
-            </button>
-
-        </form>
-
-        <nav>
-            <a href="/register">Додати платівку</a>
-            <a href="/records">Уся колекція (JSON)</a>
-            <a href="/api-docs/">Swagger</a>
-        </nav>
-
-    </main>
+    </form>
 
 </body>
+
 </html>
