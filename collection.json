@@ -1,0 +1,384 @@
+{
+  "info": {
+    "_postman_id": "bbdcf348-d764-40fe-a341-477b4eec3856",
+    "name": "Lab7",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60043835",
+    "_collection_link": "https://go.postman.co/collection/60043835-bbdcf348-d764-40fe-a341-477b4eec3856?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "415 Without Photo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        \"noPhotoId\",",
+              "        data.id",
+              "    );",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Born to Die",
+              "type": "text"
+            },
+            {
+              "key": "artist",
+              "value": "Lana Del Rey",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "2012. Black vinyl.",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "/C:/Users/ivank/OneDrive/Pictures/lab7/lana.avif"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/records",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "records"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "201 Create Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "",
+              "    pm.collectionVariables.set(",
+              "        \"recordId\",",
+              "        data.id",
+              "    );",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Born to Die",
+              "type": "text"
+            },
+            {
+              "key": "artist",
+              "value": "Lana Del Rey",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "2012. Black vinyl.",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "/C:/Users/ivank/OneDrive/Pictures/lab7/Lana.jpg"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Get Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/records/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/records/24353634",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records",
+            "24353634"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/records/dfg",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records",
+            "dfg"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Replace Photo",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [
+                "/C:/Users/ivank/OneDrive/Pictures/lab7/lana2.jpg"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/records/1/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records",
+            "1",
+            "photo"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "204 Delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "AM",
+              "type": "text"
+            },
+            {
+              "key": "artist",
+              "value": "Arctic Monkeys",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "2013. Indie rock.",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/records/3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search With Photo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "4"
+            },
+            {
+              "key": "includePhoto",
+              "value": "on"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/search/result",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search",
+            "result"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Record",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"description\": \"2012. Special edition. Excellent condition.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/records/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
