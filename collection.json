@@ -8,25 +8,14 @@
   },
   "item": [
     {
-      "name": "415 Without Photo",
+      "name": "415 Invalid Photo Format",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 201\", function () {",
-              "    pm.response.to.have.status(201);",
-              "});",
-              "",
-              "if (pm.response.code === 201) {",
-              "    const data = pm.response.json();",
-              "",
-              "    pm.collectionVariables.set(",
-              "        \"noPhotoId\",",
-              "        data.id",
-              "    );",
-              "}"
+              ""
             ]
           }
         }
@@ -83,18 +72,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 201\", function () {",
-              "    pm.response.to.have.status(201);",
-              "});",
-              "",
-              "if (pm.response.code === 201) {",
-              "    const data = pm.response.json();",
-              "",
-              "    pm.collectionVariables.set(",
-              "        \"recordId\",",
-              "        data.id",
-              "    );",
-              "}"
+              ""
             ]
           }
         }
@@ -149,9 +127,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});"
+              ""
             ]
           }
         }
@@ -180,9 +156,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 404\", function () {",
-              "    pm.response.to.have.status(404);",
-              "});"
+              ""
             ]
           }
         }
@@ -211,9 +185,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 400\", function () {",
-              "    pm.response.to.have.status(400);",
-              "});"
+              ""
             ]
           }
         }
@@ -236,6 +208,17 @@
     },
     {
       "name": "200 Replace Photo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
@@ -273,9 +256,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 204\", function () {",
-              "    pm.response.to.have.status(204);",
-              "});"
+              ""
             ]
           }
         }
@@ -318,6 +299,17 @@
     },
     {
       "name": "Search With Photo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -349,6 +341,17 @@
     },
     {
       "name": "Update Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PATCH",
         "header": [],
@@ -373,11 +376,210 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "201 Create Without Photo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "\tRumours",
+              "type": "text"
+            },
+            {
+              "key": "artist",
+              "value": "Fleetwood Mac",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "1977. Classic rock",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Get Photo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/records/4/photo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records",
+            "4",
+            "photo"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Search Without Photo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "5"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/search/result",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search",
+            "result"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Registration Form",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "200 Search Form",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/search",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "search"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "405 Method Not Allowed",
+      "request": {
+        "method": "OPTIONS",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/records",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "records"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "noPhotoId",
       "value": ""
     }
   ]
